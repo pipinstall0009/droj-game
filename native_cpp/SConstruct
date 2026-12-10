@@ -1,0 +1,35 @@
+#!/usr/bin/env python
+import os
+import sys
+
+# Стандартная сборка GDExtension через SCons + godot-cpp
+env = SConscript("godot-cpp/SConstruct")
+
+env.Append(CPPPATH=["include/", "src/"])
+
+if env["platform"] == "windows" and not env.get("use_mingw", False):
+    env.Append(CXXFLAGS=["/std:c++20", "/W4", "/O2"])
+else:
+    env.Append(CXXFLAGS=["-std=c++20", "-Wall", "-Wextra", "-O3"])
+
+core_sources = Glob("src/core/*.cpp")
+gdext_sources = Glob("src/*.cpp") + Glob("src/godot_bindings/*.cpp")
+sources = core_sources + gdext_sources
+
+target_dir = "../addons/droj_native/bin"
+os.makedirs(target_dir, exist_ok=True)
+
+if env["platform"] == "macos":
+    library = env.SharedLibrary(
+        "{}/libdroj_native.{}.{}.framework/libdroj_native.{}.{}".format(
+            target_dir, env["platform"], env["target"], env["platform"], env["target"]
+        ),
+        source=sources,
+    )
+else:
+    library = env.SharedLibrary(
+        "{}/libdroj_native{}{}".format(target_dir, env["suffix"], env["SHLIBSUFFIX"]),
+        source=sources,
+    )
+
+Default(library)

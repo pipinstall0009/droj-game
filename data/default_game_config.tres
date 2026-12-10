@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="GameConfigDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/core/data/game_config_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+total_targets = 12
+play_half_extent = 90.0
+chunk_size = 56.0
+chunk_spawn_radius = 2
+chunk_despawn_radius = 3
+chunk_frame_budget_ms = 3.0
+view_distance = 168.0
+autosave_interval_sec = 60.0
+day_night_cycle_sec = 360.0
+target_min_fps = 60
+max_draw_calls_budget = 450

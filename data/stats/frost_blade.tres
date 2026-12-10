@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WeaponDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/core/data/weapon_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+weapon_id = &"frost_blade"
+display_key = &"WEAPON_FROST_BLADE"
+base_damage = 48.0
+reach = 2.8
+arc_dot_threshold = 0.20
+crit_chance = 0.22
+crit_multiplier = 1.75
+applies_frostbite = true
+frostbite_amount = 8.0

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="RecipeDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/core/data/recipe_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+recipe_id = &"recipe_frost_blade"
+title_key = &"RECIPE_FROST_BLADE_TITLE"
+description_key = &"RECIPE_FROST_BLADE_DESC"
+category = 1
+output_type = 1
+output_id = &"frost_blade"
+output_count = 1
+requires_campfire = true
+coin_cost = 25
+ingredients = Array[Dictionary]([{
+"count": 2,
+"item_id": &"herb_warmth"
+}])

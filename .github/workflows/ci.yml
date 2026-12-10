@@ -1,0 +1,52 @@
+name: Droj Synergy CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  native-cpp20-and-dotnet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and run C++20 Core Tests (Warnings as Errors)
+        run: |
+          g++ -std=c++20 -O2 -Wall -Wextra -Wpedantic -Werror -pthread \
+            -I native_cpp/include \
+            native_cpp/src/core/*.cpp \
+            native_cpp/tests/test_native_core.cpp \
+            native_cpp/tests/test_native_extended.cpp \
+            -o /tmp/droj_core_tests
+          /tmp/droj_core_tests
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - name: Build C# .NET 8 Domain & Addon Assembly
+        run: dotnet build Droj.csproj --configuration Release
+
+  godot-lint-and-gdunit4:
+    runs-on: ubuntu-latest
+    needs: native-cpp20-and-dotnet
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install gdtoolkit==4.3.1
+      - run: |
+          gdlint src tests tools
+          gdformat --check src tests tools
+      - uses: chickensoft-games/setup-godot@v2
+        with:
+          version: "4.7.0"
+          use-dotnet: true
+      - run: godot --headless --import .
+      - run: godot --headless -s tools/audit_resources.gd
+      - run: godot --headless -s addons/gdUnit4/runtest.gd -a tests/unit -a tests/integration -a tests/smoke -c --report-directory reports
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gdunit4-reports
+          path: reports/

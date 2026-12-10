@@ -1,0 +1,84 @@
+keys,ru,en
+UI_GAME_TITLE,ДРОЖЬ,DROJ
+UI_PLAY,НОВАЯ ИГРА,NEW GAME
+UI_CONTINUE,ПРОДОЛЖИТЬ,CONTINUE
+UI_SETTINGS,НАСТРОЙКИ,SETTINGS
+UI_QUIT,ВЫХОД,QUIT
+UI_RESUME,ПРОДОЛЖИТЬ,RESUME
+UI_SAVE,СОХРАНИТЬ,SAVE
+UI_LOAD,ЗАГРУЗИТЬ,LOAD
+UI_TO_MENU,В ГЛАВНОЕ МЕНЮ,MAIN MENU
+UI_BACK,НАЗАД,BACK
+UI_APPLY,ПРИМЕНИТЬ,APPLY
+UI_PAUSED,ПАУЗА,PAUSED
+UI_VICTORY,ЛОКАЦИЯ ЗАЧИЩЕНА,AREA CLEARED
+UI_DEFEAT,ВЫ ПОГИБЛИ,YOU DIED
+UI_RETRY,ЗАНОВО,RETRY
+UI_EMPTY_SLOT,ПУСТОЙ СЛОТ,EMPTY SLOT
+HUD_TARGETS_FORMAT,ЦЕЛИ: %d / %d,TARGETS: %d / %d
+HUD_HP_FORMAT,HP: %d / %d,HP: %d / %d
+HUD_STAMINA_FORMAT,ВЫНОСЛ.: %d%%,STAMINA: %d%%
+HUD_TEMP_FORMAT,ТЕПЛО: %d°C,WARMTH: %d°C
+HUD_DASH_READY,РЫВОК: ГОТОВ,DASH: READY
+HUD_DASH_CD,РЫВОК: %.1fс,DASH: %.1fs
+HUD_INVENTORY_TITLE,ИНВЕНТАРЬ (I),INVENTORY (I)
+HUD_QUESTS_TITLE,ЗАДАНИЯ (J),QUESTS (J)
+HUD_HINT_CONTROLS,WASD — ход · ЛКМ — удар · Q/R — умения · 1-3 — расходники · M — карта · C — крафт · E — действие · Esc — пауза,WASD — move · LMB — attack · Q/R — skills · 1-3 — items · M — map · C — craft · E — interact · Esc — pause
+HUD_PROMPT_CAMPFIRE,[E] Открыть крафт у костра,[E] Open campfire crafting
+HUD_PROMPT_LOOT,[E] Подобрать: %s,[E] Pick up: %s
+HUD_PROMPT_TALK,[E] Поговорить: %s,[E] Talk: %s
+ZONE_VILLAGE,ДЕРЕВНЯ,VILLAGE
+ZONE_FOREST,ТЁМНЫЙ ЛЕС,DARK FOREST
+ZONE_RUINS,ДРЕВНИЕ РУИНЫ,ANCIENT RUINS
+ZONE_SWAMP,МЁРТВОЕ БОЛОТО,DEAD SWAMP
+ZONE_FIELDS,ЗАСНЕЖЕННЫЕ ПОЛЯ,SNOWY FIELDS
+ZONE_GORGE,ЛЕДЯНОЕ УЩЕЛЬЕ,ICE GORGE
+ZONE_PERIMETER,ОКРАИНА,PERIMETER
+WEATHER_CLEAR,ЯСНО,CLEAR
+WEATHER_FLURRY,СНЕГОПАД,SNOW FLURRY
+WEATHER_BLIZZARD,БУРАН,BLIZZARD
+WEATHER_AURORA,ПОЛЯРНОЕ СИЯНИЕ,AURORA
+ABILITY_NOVA_TITLE,Ледяная волна,Frost Nova
+ABILITY_NOVA_DESC,Взрыв холода по кругу с обморожением врагов.,Circular frost burst applying frostbite.
+ABILITY_BOLT_TITLE,Ледяное копьё,Frost Bolt
+ABILITY_BOLT_DESC,Дальнобойный ледяной снаряд с замедлением.,Long-range ice projectile slowing targets.
+RECIPE_TONIC_TITLE,Согревающий отвар x2,Warmth Tonic x2
+RECIPE_TONIC_DESC,Восстанавливает здоровье и тепло тела.,Restores HP and body warmth.
+RECIPE_FROST_BLADE_TITLE,Морозный клинок,Frost Blade
+RECIPE_FROST_BLADE_DESC,Закалённый меч с шансом критического удара.,Tempered blade with high crit chance.
+RECIPE_CLOAK_TITLE,Плащ стража,Warden Cloak
+RECIPE_CLOAK_DESC,Утеплённый плащ с защитой от стужи.,Insulated cloak resisting cold.
+UI_CRAFT_TITLE,МАСТЕРСКАЯ (C),CRAFTING (C)
+UI_CRAFT_BUTTON,СОЗДАТЬ,CRAFT
+UI_CRAFT_COINS,Стоимость: %d мон.,Cost: %d coins
+UI_CRAFT_FIRE_OK,Костёр рядом: ДА,Near campfire: YES
+UI_CRAFT_FIRE_REQ,Требуется костёр рядом,Campfire required nearby
+UI_WORLD_MAP_TITLE,КАРТА СЕКТОРОВ И КОДЕКС (M),SECTOR MAP & CODEX (M)
+UI_CODEX_SUMMARY,Исследовано зон: %d%% · Побеждено врагов: %d · Пройдено: %d м,Zones explored: %d%% · Enemies defeated: %d · Traveled: %d m
+NPC_ELDER_NAME,Старейшина Торвальд,Elder Torvald
+DLG_ELDER_GREETING,Стужа крепчает с каждым часом. Автоматоны ущелья проснулись и теснят деревню.,The frost grows harsher every hour. Gorge automatons have awakened and press our village.
+DLG_ELDER_ASK_THREAT,Что за угроза в ущелье?,What threat lies in the gorge?
+DLG_ELDER_ASK_WARMTH,Мне нужно согреться и проверить припасы.,I need warmth and crafting supplies.
+DLG_ELDER_ASK_SUPPLIES,Есть ли лишний отвар в дорогу?,Do you have a spare tonic for the road?
+DLG_ELDER_BYE,Берегите огонь.,Keep the fire alive.
+DLG_ELDER_QUEST_TEXT,Зачисти 12 целей по секторам и останови Стража Мороза.,Clear 12 targets across sectors and stop the Frost Warden.
+DLG_ELDER_ACCEPT_QUEST,Я приму вызов.,I accept the task.
+DLG_ELDER_CRAFT_TEXT,У центрального костра ты можешь сковать Морозный клинок и сварить отвары.,At the central campfire you can forge the Frost Blade and brew tonics.
+DLG_ELDER_OPEN_CRAFT,Открыть мастерскую,Open crafting
+UI_LOADING_WORLD,ЗАГРУЗКА ЗИМНЕГО МИРА...,LOADING WINTER WORLD...
+UI_EQUIP_TITLE,ЭКИПИРОВКА И СНАРЯЖЕНИЕ (G),EQUIPMENT & GEAR (G)
+UI_EQUIP_WEAPON,ОРУЖИЕ,WEAPON
+UI_EQUIP_ARMOR,БРОНЯ,ARMOR
+UI_EQUIP_BTN,НАДЕТЬ,EQUIP
+UI_EQUIPPED_TAG,[НАДЕТО],[EQUIPPED]
+UI_JOURNAL_TITLE,ЖУРНАЛ ЗАДАНИЙ (J),QUEST JOURNAL (J)
+UI_CLAIM_REWARD,ЗАБРАТЬ НАГРАДУ,CLAIM REWARD
+UI_STATUS_LOCKED,ЗАБЛОКИРОВАНО,LOCKED
+UI_STATUS_ACTIVE,АКТИВНО,ACTIVE
+UI_STATUS_COMPLETED,ГОТОВО,COMPLETED
+UI_STATUS_CLAIMED,ПОЛУЧЕНО,CLAIMED
+UI_CODEX_TITLE,БЕСТИАРИЙ И КОДЕКС,BESTIARY & CODEX
+HUD_PROMPT_CHEST,[E] Открыть сундук с припасами,[E] Open supply chest
+HUD_PROMPT_STOKE,[E] Подбросить дров в костёр,[E] Stoke campfire
+HUD_PARRY_PERFECT,ИДЕАЛЬНОЕ ПАРИРОВАНИЕ!,PERFECT PARRY!
+HUD_GUARD_BROKEN,ЩИТ ПРОБИТ!,GUARD BROKEN!

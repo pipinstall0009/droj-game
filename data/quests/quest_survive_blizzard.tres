@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="QuestDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/core/data/quest_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+quest_id = &"quest_survive_blizzard"
+title = "Стойкость в буране"
+description = "Соберите 3 согревающих отвара в заснеженных секторах."
+objective_type = 1
+target_item_id = &"herb_warmth"
+required_count = 3
+reward_coins = 200

@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://b0bhpq8d7xicw"
+path="res://.godot/imported/blizzard_particles.glsl-45a8f106d3170e84df9ffe8225bf0acc.res"
+
+[deps]
+
+source_file="res://shaders/compute/blizzard_particles.glsl"
+dest_files=["res://.godot/imported/blizzard_particles.glsl-45a8f106d3170e84df9ffe8225bf0acc.res"]
+
+[params]
+

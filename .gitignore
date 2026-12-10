@@ -1,0 +1,15 @@
+.godot/
+.mono/
+obj/
+bin/
+*.csproj.old
+*.tmp
+*.bak
+builds/
+export_presets.cfg
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+reports/
+junit_*.xml

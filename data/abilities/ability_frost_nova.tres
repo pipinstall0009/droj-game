@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AbilityDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/core/data/ability_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+ability_id = &"ability_frost_nova"
+title_key = &"ABILITY_NOVA_TITLE"
+description_key = &"ABILITY_NOVA_DESC"
+ability_type = 0
+stamina_cost = 25.0
+cooldown_sec = 5.0
+damage_multiplier = 1.65
+range_m = 4.5
+radius_m = 4.5
+projectile_speed = 18.0
+status_effect_id = &"frostbite"
+status_duration_sec = 3.5
+status_dps = 4.5
+tint_color = Color(0.42, 0.86, 1, 1)

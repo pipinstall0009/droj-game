@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="LootTableDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/core/data/loot_table_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+table_id = &"robot_loot"
+min_coins = 8
+max_coins = 22
+item_entries = [{
+"chance": 0.55,
+"item_id": &"herb_warmth",
+"max_count": 2,
+"min_count": 1
+}]

@@ -1,0 +1,71 @@
+[gd_resource type="Resource" script_class="DialogueDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/core/data/dialogue_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+dialogue_id = &"elder_dialogue"
+speaker_key = &"NPC_ELDER_NAME"
+start_node_id = &"start"
+nodes = {
+&"craft_info": {
+"choices": [{
+"action_arg": &"",
+"action_count": 1,
+"action_type": &"open_crafting",
+"label_key": &"DLG_ELDER_OPEN_CRAFT",
+"next_node_id": &""
+}, {
+"action_arg": &"",
+"action_count": 1,
+"action_type": &"none",
+"label_key": &"DLG_ELDER_BYE",
+"next_node_id": &""
+}],
+"text_key": &"DLG_ELDER_CRAFT_TEXT"
+},
+&"quest_offer": {
+"choices": [{
+"action_arg": &"quest_clear_sector",
+"action_count": 1,
+"action_type": &"grant_quest",
+"label_key": &"DLG_ELDER_ACCEPT_QUEST",
+"next_node_id": &""
+}, {
+"action_arg": &"",
+"action_count": 1,
+"action_type": &"none",
+"label_key": &"DLG_ELDER_BYE",
+"next_node_id": &""
+}],
+"text_key": &"DLG_ELDER_QUEST_TEXT"
+},
+&"start": {
+"choices": [{
+"action_arg": &"",
+"action_count": 1,
+"action_type": &"none",
+"label_key": &"DLG_ELDER_ASK_THREAT",
+"next_node_id": &"quest_offer"
+}, {
+"action_arg": &"",
+"action_count": 1,
+"action_type": &"warm_player",
+"label_key": &"DLG_ELDER_ASK_WARMTH",
+"next_node_id": &"craft_info"
+}, {
+"action_arg": &"herb_warmth",
+"action_count": 1,
+"action_type": &"give_item",
+"label_key": &"DLG_ELDER_ASK_SUPPLIES",
+"next_node_id": &""
+}, {
+"action_arg": &"",
+"action_count": 1,
+"action_type": &"none",
+"label_key": &"DLG_ELDER_BYE",
+"next_node_id": &""
+}],
+"text_key": &"DLG_ELDER_GREETING"
+}
+}

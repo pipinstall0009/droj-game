@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/core/data/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+item_id = &"herb_warmth"
+display_name = "Согревающий отвар"
+category = 0
+max_stack = 10
+heal_hp = 25.0
+restore_warmth = 3.5
+coin_value = 15
+icon_color = Color(0.95, 0.55, 0.2, 1)

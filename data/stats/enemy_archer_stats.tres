@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ActorStatsDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/core/data/actor_stats_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+actor_id = &"enemy_archer"
+archetype_name = "Cryo Marksman"
+max_hp = 80.0
+max_stamina = 60.0
+move_speed = 3.3
+attack_damage = 14.0
+attack_range = 11.5
+attack_cooldown = 2.2
+stagger_duration = 0.4
+knockback_resistance = 0.0
+body_color = Color(0.24, 0.34, 0.44, 1)
+eye_color = Color(0.35, 0.88, 1, 1)

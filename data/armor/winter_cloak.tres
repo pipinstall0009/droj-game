@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ArmorDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/core/data/armor_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+armor_id = &"winter_cloak"
+display_name = "Утеплённый плащ стража"
+damage_reduction = 0.15
+cold_resistance = 0.40
+bonus_max_hp = 25.0
+bonus_max_stamina = 15.0
+tint_color = Color(0.18, 0.24, 0.34, 1)

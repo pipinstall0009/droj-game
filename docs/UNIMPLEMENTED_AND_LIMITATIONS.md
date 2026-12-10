@@ -1,0 +1,5 @@
+# Осознанно не реализовано и ограничения
+
+1. **Прогон в Godot 4.7, `gdlint`/`gdformat`, `dotnet build` и `GdUnit4` не выполнен в песочнице**: в изолированной среде генерации отсутствуют бинарники `godot`, `dotnet`, `gdtoolkit`, `godot-cpp` и аддон `addons/gdUnit4/`. При этом чистое ядро C++20 (`droj_core`, 15 тестовых наборов) скомпилировано и пройдено вживую через `g++ -std=c++20 -O2 -Wall -Wextra -Werror -pthread`, а GDScript/C#/ресурсы проверены статическим аудитом (0 ошибок, 0 примитивных мешей).
+2. **Библиотека GDExtension (`.so`/`.dll`) поставляется в исходниках**: для сборки бинарника подключите `godot-cpp` в `native_cpp/godot-cpp` и выполните `scons` или `cmake -DDROJ_BUILD_GDEXTENSION=ON`. До сборки `NativeCppBridge` и `NativeCppInterop` автоматически работают через резервный путь C#/GDScript без падения игры.
+3. **Сетевой мультиплеер (Lockstep/Rollback) не включён в сцену**: игра спроектирована как детерминированный одиночный Action-RPG/Survival, но детерминированный тик `60 Hz`, снапшоты реплея `ReplayInputFrame` с CRC32 и буфер команд уже заложены в `CombatFrameEngine` и `TelemetryAndReplayRecorder`.

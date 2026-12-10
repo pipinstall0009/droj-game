@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="RecipeDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/core/data/recipe_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+recipe_id = &"recipe_warmth_tonic"
+title_key = &"RECIPE_TONIC_TITLE"
+description_key = &"RECIPE_TONIC_DESC"
+category = 0
+output_type = 0
+output_id = &"herb_warmth"
+output_count = 2
+requires_campfire = true
+coin_cost = 5
+ingredients = Array[Dictionary]([{
+"count": 1,
+"item_id": &"herb_warmth"
+}])

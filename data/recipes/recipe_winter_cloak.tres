@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="RecipeDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/core/data/recipe_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+recipe_id = &"recipe_winter_cloak"
+title_key = &"RECIPE_CLOAK_TITLE"
+description_key = &"RECIPE_CLOAK_DESC"
+category = 2
+output_type = 2
+output_id = &"winter_cloak"
+output_count = 1
+requires_campfire = false
+coin_cost = 15
+ingredients = Array[Dictionary]([{
+"count": 2,
+"item_id": &"herb_warmth"
+}])

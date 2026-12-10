@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="QuestDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/core/data/quest_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+quest_id = &"quest_clear_sector"
+title = "Зачистка периметра"
+description = "Уничтожьте 12 роботов в зимней зоне."
+objective_type = 0
+target_item_id = &""
+required_count = 12
+reward_coins = 150

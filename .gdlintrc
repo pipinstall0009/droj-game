@@ -1,0 +1,10 @@
+max-line-length: 100
+tab-characters: 1
+max-file-lines: 450
+function-arguments-number: 6
+max-public-methods: 25
+max-returns: 6
+excluded-directories:
+  - .godot
+  - addons
+disable: []
