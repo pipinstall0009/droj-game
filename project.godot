@@ -22,21 +22,18 @@ SaveService="*res://src/services/save_service.gd"
 SettingsService="*res://src/services/settings_service.gd"
 AudioService="*res://src/services/audio_service.gd"
 GameSession="*res://src/game/game_session_controller.gd"
+MCPRuntimeProbe="*uid://bsg12huaf1u5i"
 
 [debug]
 
 file_logging/enable_file_logging=true
 file_logging/log_path="user://droj_runtime.log"
-gdscript/warnings/unused_variable=2
-gdscript/warnings/unused_parameter=2
-gdscript/warnings/shadowed_variable=2
-gdscript/warnings/shadowed_global_identifier=2
-gdscript/warnings/untyped_declaration=2
-gdscript/warnings/inferred_declaration=2
-gdscript/warnings/unsafe_cast=2
-gdscript/warnings/return_value_discarded=2
-gdscript/warnings/unsafe_call=2
-gdscript/warnings/unsafe_line=2
+gdscript/warnings/untyped_declaration=1
+gdscript/warnings/inferred_declaration=1
+gdscript/warnings/unsafe_cast=1
+gdscript/warnings/return_value_discarded=1
+gdscript/warnings/unsafe_call=1
+gdscript/warnings/unsafe_line=1
 
 [display]
 
@@ -50,7 +47,7 @@ project/assembly_name="Droj"
 
 [editor_plugins]
 
-enabled=PackedStringArray()
+enabled=PackedStringArray("res://addons/godot_mcp/plugin.cfg")
 
 [input]
 
@@ -162,4 +159,4 @@ guard={
 
 [internationalization]
 
-locale/translations=PackedStringArray("res://data/localization/translation.csv")
+locale/translations=PackedStringArray("res://data/localization/translation.en.translation", "res://data/localization/translation.ru.translation")
