@@ -11,8 +11,6 @@ signal quest_failed(quest_id: StringName)
 signal tracked_quest_changed(quest_id: StringName)
 
 const SAVE_PATH: String = "user://droj_quests_save.json"
-const SAVE_TMP_PATH: String = "user://droj_quests_save.tmp"
-const SAVE_BAK_PATH: String = "user://droj_quests_save.bak"
 
 var _core: QuestGraphCore = QuestGraphCore.new()
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
@@ -146,33 +144,17 @@ func save_atomic() -> bool:
 	payload["world_flags"] = _world_flags.duplicate(true)
 	payload["radiant_counter"] = _radiant_counter
 	var json_text: String = JSON.stringify(payload, "\t")
-
-	var tmp_file: FileAccess = FileAccess.open(SAVE_TMP_PATH, FileAccess.WRITE)
-	if tmp_file == null:
-		return false
-	tmp_file.store_string(json_text)
-	tmp_file.flush()
-	tmp_file.close()
-
-	var abs_save: String = ProjectSettings.globalize_path(SAVE_PATH)
-	var abs_tmp: String = ProjectSettings.globalize_path(SAVE_TMP_PATH)
-	var abs_bak: String = ProjectSettings.globalize_path(SAVE_BAK_PATH)
-	if FileAccess.file_exists(SAVE_PATH):
-		DirAccess.rename_absolute(abs_save, abs_bak)
-	var err: Error = DirAccess.rename_absolute(abs_tmp, abs_save)
-	if err != OK:
-		if FileAccess.file_exists(SAVE_BAK_PATH):
-			DirAccess.rename_absolute(abs_bak, abs_save)
-		return false
-	return true
+	return AtomicFileWriter.write_text(SAVE_PATH, json_text) == OK
 
 
 func load_atomic() -> bool:
-	var data: Dictionary = _try_read_snapshot(SAVE_PATH)
-	if data.is_empty() and FileAccess.file_exists(SAVE_BAK_PATH):
-		data = _try_read_snapshot(SAVE_BAK_PATH)
-	if data.is_empty():
+	var read_result: Dictionary = AtomicFileWriter.read_text_with_fallback(SAVE_PATH)
+	if not bool(read_result.get("ok", false)):
 		return false
+	var parsed: Variant = JSON.parse_string(read_result["text"])
+	if parsed is not Dictionary:
+		return false
+	var data: Dictionary = parsed as Dictionary
 	if not _core.deserialize_snapshot(data):
 		return false
 	_tracked_quest_id = StringName(String(data.get("tracked_quest_id", "")))
@@ -180,18 +162,6 @@ func load_atomic() -> bool:
 	_radiant_counter = int(data.get("radiant_counter", 1))
 	tracked_quest_changed.emit(_tracked_quest_id)
 	return true
-
-
-func _try_read_snapshot(path: String) -> Dictionary:
-	if not FileAccess.file_exists(path):
-		return {}
-	var f: FileAccess = FileAccess.open(path, FileAccess.READ)
-	if f == null:
-		return {}
-	var raw_text: String = f.get_as_text()
-	f.close()
-	var parsed: Variant = JSON.parse_string(raw_text)
-	return parsed as Dictionary if parsed is Dictionary else {}
 
 
 func _pick_next_tracked_quest() -> void:
