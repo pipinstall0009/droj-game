@@ -33,14 +33,14 @@ func save_slot(slot: int, payload: Dictionary[String, Variant], use_compression:
 	var tmp_path: String = target_path + ".tmp"
 	var bak_path: String = target_path + ".bak"
 
-	var json_text: String = JSON.stringify(payload, "\t")
+	var json_text: String = JSON.stringify(validated, "\t")
 	var file: FileAccess = FileAccess.open(tmp_path, FileAccess.WRITE)
 	if file == null:
 		return FileAccess.get_open_error()
 
 	if use_compression:
 		var raw_bytes: PackedByteArray = json_text.to_utf8_buffer()
-		var compressed: PackedByteArray = raw_bytes.compress(FileAccess.COMPRESSION_ZLIB)
+		var compressed: PackedByteArray = raw_bytes.compress(FileAccess.COMPRESSION_DEFLATE)
 		var header_bytes: PackedByteArray = ZLIB_MAGIC.to_utf8_buffer()
 		var len_buf := PackedByteArray()
 		len_buf.resize(4)
@@ -78,7 +78,7 @@ func load_slot(slot: int) -> Dictionary[String, Variant]:
 			Log.warn(&"SaveService", "Invalid Zlib size header in slot %d" % slot)
 			return {"error": ERR_INVALID_DATA}
 		var compressed_payload: PackedByteArray = raw_bytes.slice(magic_bytes.size() + 4)
-		var decompressed: PackedByteArray = compressed_payload.decompress(uncompressed_size, FileAccess.COMPRESSION_ZLIB)
+		var decompressed: PackedByteArray = compressed_payload.decompress(uncompressed_size, FileAccess.COMPRESSION_DEFLATE)
 		if decompressed.is_empty():
 			Log.warn(&"SaveService", "Failed Zlib decompression in slot %d" % slot)
 			return {"error": ERR_FILE_CORRUPT}

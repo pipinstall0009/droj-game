@@ -42,7 +42,7 @@ func rebuild_list() -> void:
 	var core: QuestGraphCore = _quest_service._core
 	for qid: StringName in core._states.keys():
 		var st: QuestGraphCore.QuestRuntimeState = core.get_quest_state(qid)
-		var def: QuestGraphCore.QuestDef = core.get_quest_def(qid)
+		var def: QuestGraphCore.QuestDef? = core.get_quest_def(qid)
 		if st == null or def == null:
 			continue
 		if _selected_category >= 0 and int(def.category) != _selected_category:
@@ -68,7 +68,7 @@ func _on_item_selected(index: int) -> void:
 		return
 	var qid: StringName = _listed_ids[index]
 	var core: QuestGraphCore = _quest_service._core
-	var def: QuestGraphCore.QuestDef = core.get_quest_def(qid)
+	var def: QuestGraphCore.QuestDef? = core.get_quest_def(qid)
 	var st: QuestGraphCore.QuestRuntimeState = core.get_quest_state(qid)
 	if def == null or st == null:
 		return

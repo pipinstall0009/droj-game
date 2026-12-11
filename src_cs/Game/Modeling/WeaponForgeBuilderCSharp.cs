@@ -20,11 +20,11 @@ public static class WeaponForgeBuilderCSharp
         {
             new(0, 0, 0),
             new(0, shaftLength * 0.45f, 0.01f),
-            new(0, shaftLength * 0.85f, 0.0),
+            new(0, shaftLength * 0.85f, 0.0f),
             new(0, shaftLength, -0.01f),
         };
         var shaftRadii = new List<float> { 0.032f, 0.026f, 0.034f, 0.042f };
-        ArrayMesh shaft = ProceduralSurfaceBuilder.BuildLoftedTube(shaftSpine, shaftRadii, 8, woodColor, woodColor.lightened(0.15));
+        ArrayMesh shaft = ProceduralSurfaceBuilder.BuildLoftedTube(shaftSpine, shaftRadii, 8, woodColor, new Color(Math.Clamp(woodColor.R * 1.15f, 0.0f, 1.0f), Math.Clamp(woodColor.G * 1.15f, 0.0f, 1.0f), Math.Clamp(woodColor.B * 1.15f, 0.0f, 1.0f), woodColor.A));
 
         // Изогнутое лезвие топора через SurfaceTool
         var st = new SurfaceTool();

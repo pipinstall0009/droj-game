@@ -153,7 +153,7 @@ static func _build_ruin_arch_mesh(glow_color: Color, height: float) -> ArrayMesh
 		var col_mesh: ArrayMesh = MeshMergerUtils.build_tapered_prism(0.65, 0.52, height * 0.82, 8, stone_col, frost_col)
 		parts.append({"mesh": col_mesh, "transform": Transform3D(Basis.IDENTITY, Vector3(sx, height * 0.41, 0.0)), "color": Color.WHITE})
 
-	var lintel: ArrayMesh = ParametricMeshBuilder.build_arched_rib(4.4, 1.4, 0.45, 10, stone_col, frost_col)
+	var lintel: ArrayMesh = ParametricMeshBuilder.build_arched_rib(4.4, 1.4, 0.45, stone_col, frost_col)
 	parts.append({"mesh": lintel, "transform": Transform3D(Basis.IDENTITY, Vector3(0.0, height * 0.68, 0.0)), "color": Color.WHITE})
 
 	var glow_parts: Array[Dictionary] = []
@@ -203,7 +203,7 @@ static func _build_windmill_mesh(glow_color: Color, height: float) -> ArrayMesh:
 	var cap: ArrayMesh = MeshMergerUtils.build_spire_segment(1.25, 1.85, 8, Vector3.ZERO, timber, snow)
 	parts.append({"mesh": cap, "transform": Transform3D(Basis.IDENTITY, Vector3(0.0, height * 0.78, 0.0)), "color": Color.WHITE})
 
-	var blade_mesh: ArrayMesh = ParametricMeshBuilder.build_blade_geometry(4.2, 0.24, 0.06, timber, snow)
+	var blade_mesh: ArrayMesh = ParametricMeshBuilder.build_blade_geometry(4.2, 0.24, 0.06, timber, snow, timber)
 	parts.append({"mesh": blade_mesh, "transform": Transform3D(Basis.from_euler(Vector3(0.0, 0.0, 0.45)), Vector3(0.0, height * 0.68, 1.28)), "color": Color.WHITE})
 	parts.append({"mesh": blade_mesh, "transform": Transform3D(Basis.from_euler(Vector3(0.0, 0.0, 0.45 + PI * 0.5)), Vector3(0.0, height * 0.68, 1.28)), "color": Color.WHITE})
 
@@ -230,7 +230,7 @@ static func _build_citadel_gate_mesh(glow_color: Color, height: float) -> ArrayM
 		var spike: ArrayMesh = MeshMergerUtils.build_spire_segment(0.55, 2.2, 6, Vector3.ZERO, basalt, frost)
 		parts.append({"mesh": spike, "transform": Transform3D(Basis.IDENTITY, Vector3(sx, height * 0.88, 0.0)), "color": Color.WHITE})
 
-	var beam: ArrayMesh = ParametricMeshBuilder.build_arched_rib(5.4, 1.8, 0.55, 10, basalt, frost)
+	var beam: ArrayMesh = ParametricMeshBuilder.build_arched_rib(5.4, 1.8, 0.55, basalt, frost)
 	parts.append({"mesh": beam, "transform": Transform3D(Basis.IDENTITY, Vector3(0.0, height * 0.65, 0.0)), "color": Color.WHITE})
 
 	var ice_parts: Array[Dictionary] = []

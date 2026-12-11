@@ -4,6 +4,7 @@ extends RefCounted
 
 const SLOT_COUNT: int = 3
 const USE_COOLDOWN_SEC: float = 1.5
+const ERR_CANT_ACQUIRE: int = 16
 
 var _bound_items: Array[StringName] = [&"herb_warmth", &"", &""]
 var _cooldown_remaining: float = 0.0

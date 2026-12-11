@@ -75,7 +75,7 @@ public sealed partial class VfxDecalAndShockwavePoolCSharp : Node3D
 
             float t = s.Age / Math.Max(0.01f, s.Duration);
             float easeOut = 1.0f - MathF.Pow(1.0f - t, 3.0f);
-            float scale = Mathf.Lerp(0.25f, s.MaxScale, easeOut);
+            float scale = 0.25f + (s.MaxScale - 0.25f) * easeOut;
             s.Mesh.Scale = new Vector3(scale, 1.0f, scale);
 
             Color c = s.Material.AlbedoColor;
@@ -118,18 +118,18 @@ public sealed partial class VfxDecalAndShockwavePoolCSharp : Node3D
             Vector3 o1 = new(MathF.Cos(a1) * outerRadius, 0.0f, MathF.Sin(a1) * outerRadius);
 
             st.SetNormal(Vector3.Up);
-            st.SetUv(new Vector2(0.0f, 0.0f));
+            st.SetUV(new Vector2(0.0f, 0.0f));
             st.AddVertex(i0);
-            st.SetUv(new Vector2(1.0f, 0.0f));
+            st.SetUV(new Vector2(1.0f, 0.0f));
             st.AddVertex(o0);
-            st.SetUv(new Vector2(1.0f, 1.0f));
+            st.SetUV(new Vector2(1.0f, 1.0f));
             st.AddVertex(o1);
 
-            st.SetUv(new Vector2(0.0f, 0.0f));
+            st.SetUV(new Vector2(0.0f, 0.0f));
             st.AddVertex(i0);
-            st.SetUv(new Vector2(1.0f, 1.0f));
+            st.SetUV(new Vector2(1.0f, 1.0f));
             st.AddVertex(o1);
-            st.SetUv(new Vector2(0.0f, 1.0f));
+            st.SetUV(new Vector2(0.0f, 1.0f));
             st.AddVertex(i1);
         }
 

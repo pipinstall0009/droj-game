@@ -96,11 +96,11 @@ public sealed partial class WeaponTrailRibbonMeshCSharp : Node3D
             Color c = new(TrailColor.R, TrailColor.G, TrailColor.B, TrailColor.A * alpha);
 
             st.SetColor(c);
-            st.SetUv(new Vector2(u, 0.0f));
+            st.SetUV(new Vector2(u, 0.0f));
             st.AddVertex(_samples[i].BasePos);
 
             st.SetColor(c);
-            st.SetUv(new Vector2(u, 1.0f));
+            st.SetUV(new Vector2(u, 1.0f));
             st.AddVertex(_samples[i].TipPos);
         }
         st.Commit(_arrayMesh);

@@ -93,7 +93,7 @@ func _process(delta: float) -> void:
 		_world_env.environment.fog_density = 0.008 * _weather_model.get_fog_density_multiplier()
 	if _atmo_director != null and _day_night != null and is_instance_valid(_player):
 		var cur_zone: BiomeLayoutModel.Zone = _biome_model.get_zone_at(_player.global_position.x, _player.global_position.z)
-		var aurora_val: float = 1.0 if _weather_model.current_state == WeatherFrontModel.WeatherState.AURORA else 0.0
+		var aurora_val: float = 1.0 if _weather_model.current_state == WeatherFrontModel.WeatherState.AURORA_CALM else 0.0
 		_atmo_director.update_atmosphere(delta, _day_night.time_of_day, _weather_model.get_fog_density_multiplier(), aurora_val, cur_zone)
 	if _ambient_audio != null and is_instance_valid(_player):
 		var fire_factor: float = 1.0 if _player.is_near_campfire() else 0.0

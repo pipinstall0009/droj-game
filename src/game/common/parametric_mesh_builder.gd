@@ -16,7 +16,7 @@ static func build_lathe_mesh(
 		return ArrayMesh.new()
 	var segs: int = maxi(radial_segments, 6)
 	var st := SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	st.begin(Mesh.PrimitiveType.TRIANGLES)
 
 	for r: int in range(rows - 1):
 		var t0: float = float(r) / float(rows - 1)
@@ -59,7 +59,7 @@ static func build_lofted_tube(
 		return ArrayMesh.new()
 	var segs: int = maxi(radial_segments, 5)
 	var st := SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	st.begin(Mesh.PrimitiveType.TRIANGLES)
 
 	var ring_verts: Array[PackedVector3Array] = []
 	for i: int in range(rings):
@@ -120,7 +120,7 @@ static func build_blade_geometry(
 	material: Material = null
 ) -> ArrayMesh:
 	var st := SurfaceTool.new()
-	st.begin(Mesh.PrimitiveType.Triangles if false else Mesh.PRIMITIVE_TRIANGLES)
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 
 	var sections: int = 6
 	var half_t: float = thickness * 0.5
@@ -284,3 +284,65 @@ static func _add_quad(
 	st.set_color(c3)
 	st.set_uv(Vector2(u0, t1))
 	st.add_vertex(v3)
+
+
+## Строит клинок меча с продольным долом (fuller).
+static func build_blade_geometry(
+	length: float,
+	width: float,
+	thickness: float,
+	edge_color: Color,
+	flat_color: Color,
+	spine_color: Color,
+	material: Material = null
+) -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PrimitiveType.TRIANGLES)
+
+	var hw: float = width * 0.5
+	var hl: float = length * 0.5
+	var ht: float = thickness * 0.5
+
+	# Вершина клинка (острая)
+	var tip: Vector3 = Vector3(0.0, hl, 0.0)
+	# Основание клинка (хвостовик)
+	var base_l: Vector3 = Vector3(-hw, -hl, -ht)
+	var base_r: Vector3 = Vector3(hw, -hl, -ht)
+	var base_tip_l: Vector3 = Vector3(-hw, -hl, ht)
+	var base_tip_r: Vector3 = Vector3(hw, -hl, ht)
+
+	# Дорожка по центру клинка (полер)
+	var fuller_depth: float = thickness * 0.3
+	var fuller_top: Vector3 = Vector3(0.0, hl * 0.3, -fuller_depth)
+	var fuller_bottom_l: Vector3 = Vector3(-hw * 0.5, -hl * 0.8, -fuller_depth)
+	var fuller_bottom_r: Vector3 = Vector3(hw * 0.5, -hl * 0.8, -fuller_depth)
+
+	# Левая External грань
+	_add_tri_color(st, tip, base_l, base_tip_l, edge_color, edge_color, spine_color)
+	_add_tri_color(st, base_tip_l, base_l, base_tip_r, spine_color, edge_color, spine_color)
+
+	# Правая External грань
+	_add_tri_color(st, tip, base_tip_r, base_r, spine_color, spine_color, edge_color)
+	_add_tri_color(st, base_tip_r, base_l, base_r, spine_color, edge_color, edge_color)
+
+	# Нижнее основание (хвостовик)
+	_add_tri_color(st, base_l, base_tip_l, base_tip_r, spine_color, spine_color, spine_color)
+	_add_tri_color(st, base_l, base_tip_r, base_r, spine_color, spine_color, spine_color)
+
+	# Верхняя грань клинка (плоская часть)
+	_add_tri_color(st, tip, base_tip_l, base_tip_r, flat_color, flat_color, flat_color)
+
+	st.index()
+	st.generate_normals()
+	if material != null:
+		st.set_material(material)
+	return st.commit()
+
+
+static func _add_tri_color(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, ca: Color, cb: Color, cc: Color) -> void:
+	st.set_color(ca)
+	st.add_vertex(a)
+	st.set_color(cb)
+	st.add_vertex(b)
+	st.set_color(cc)
+	st.add_vertex(c)

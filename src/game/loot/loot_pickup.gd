@@ -1,5 +1,5 @@
 class_name LootPickup
-extends Node3D
+extends Area3D
 ## Физический объект лута в мире (монеты или предметы) в виде огранённого рунического кристалла.
 
 @export var item_def: ItemDef

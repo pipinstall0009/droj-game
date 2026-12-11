@@ -24,8 +24,7 @@ func _init(ttl_sec: float = DEFAULT_TTL_SEC) -> void:
 func push(cmd: Command) -> void:
 	if cmd == Command.NONE:
 		return
-	if _pending == Command.DASH and cmd != Command.DASH:
-		return
+	# Приоритет DASH > ATTACK > INTERACT: новая команда заменяет pending
 	_pending = cmd
 	_ttl_remaining = _ttl_duration
 

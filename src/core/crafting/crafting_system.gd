@@ -2,6 +2,8 @@ class_name CraftingSystem
 extends RefCounted
 ## Чистая система крафта: проверка ингредиентов, требований костра и атомарное создание предметов.
 
+const ERR_CANT_ACQUIRE: int = 16
+
 var _recipes: Dictionary[StringName, RecipeDef] = {}
 
 

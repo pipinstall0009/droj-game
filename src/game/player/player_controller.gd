@@ -205,8 +205,10 @@ func _setup_interaction_sensor() -> void:
 
 
 func _on_sensor_area_entered(area: Area3D) -> void:
-	if area is LootPickup and not _nearby_loots.has(area as LootPickup):
-		_nearby_loots.append(area as LootPickup)
+	if area.get_script() != null and area.get_script().get_global_name() == "LootPickup":
+		var loot: LootPickup = area as LootPickup
+		if not _nearby_loots.has(loot):
+			_nearby_loots.append(loot)
 	elif area.get_parent() is InteractableChest:
 		var chest := area.get_parent() as InteractableChest
 		if not _nearby_chests.has(chest):
@@ -214,8 +216,9 @@ func _on_sensor_area_entered(area: Area3D) -> void:
 
 
 func _on_sensor_area_exited(area: Area3D) -> void:
-	if area is LootPickup:
-		_nearby_loots.erase(area as LootPickup)
+	if area.get_script() != null and area.get_script().get_global_name() == "LootPickup":
+		var loot: LootPickup = area as LootPickup
+		_nearby_loots.erase(loot)
 	elif area.get_parent() is InteractableChest:
 		_nearby_chests.erase(area.get_parent() as InteractableChest)
 

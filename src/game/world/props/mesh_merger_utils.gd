@@ -8,7 +8,7 @@ extends RefCounted
 ## в единый ArrayMesh с vertex colors для батчинга в MultiMeshInstance3D.
 static func merge_primitives(parts: Array[Dictionary], material: StandardMaterial3D) -> ArrayMesh:
 	var st := SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	st.begin(Mesh.PrimitiveType.TRIANGLES)
 	if material != null:
 		material.vertex_color_use_as_albedo = true
 		st.set_material(material)
@@ -36,13 +36,13 @@ static func merge_material_groups(groups: Array[Dictionary]) -> ArrayMesh:
 		if sub_mesh.get_surface_count() > 0:
 			var arrays: Array = sub_mesh.surface_get_arrays(0)
 			var surf_idx: int = combined.get_surface_count()
-			combined.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+			combined.add_surface_from_arrays(Mesh.PrimitiveType.TRIANGLES, arrays)
 			if mat != null:
 				combined.surface_set_material(surf_idx, mat)
 	return combined
 
 
-## Строит гранёную коническую/цилиндрическую секцию с градиентом цвета между низом и верхом.
+## Строит гранёный коническую/цилиндрическую секцию с градиентом цвета между низом и верхом.
 static func build_tapered_prism(
 	bottom_radius: float,
 	top_radius: float,
@@ -221,3 +221,57 @@ static func _append_mesh(st: SurfaceTool, mesh: Mesh, xf: Transform3D, color: Co
 		if idx < norms.size():
 			st.set_normal((normal_basis * norms[idx]).normalized())
 		st.add_vertex(xf * verts[idx])
+
+
+## Строит простой гранёный кристалл (призма с пирамидальным верхом).
+static func build_crystal_prism(
+	radius: float,
+	height: float,
+	sides: int,
+	base_color: Color,
+	tip_color: Color,
+	material: Material = null
+) -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PrimitiveType.TRIANGLES)
+	var segs: int = maxi(sides, 3)
+	var half_h: float = height * 0.5
+
+	# Боковые грани (пирамида к верху)
+	for i: int in range(segs):
+		var a0: float = (float(i) / float(segs)) * TAU
+		var a1: float = (float(i + 1) / float(segs)) * TAU
+		var v0: Vector3 = Vector3(cos(a0) * radius, -half_h, sin(a0) * radius)
+		var v1: Vector3 = Vector3(cos(a1) * radius, -half_h, sin(a1) * radius)
+		var tip: Vector3 = Vector3(0.0, half_h, 0.0)
+		var side_n: Vector3 = (v1 - v0).cross(tip - v0).normalized()
+		if side_n.length_squared() < 0.0001:
+			side_n = Vector3.UP
+		st.set_normal(side_n)
+		st.set_color(base_color)
+		st.add_vertex(v0)
+		st.set_color(base_color)
+		st.add_vertex(v1)
+		st.set_color(tip_color)
+		st.add_vertex(tip)
+
+	# Нижнее основание
+	var base_center: Vector3 = Vector3(0.0, -half_h, 0.0)
+	for i: int in range(segs):
+		var a0: float = (float(i) / float(segs)) * TAU
+		var a1: float = (float(i + 1) / float(segs)) * TAU
+		var v0: Vector3 = Vector3(cos(a0) * radius, -half_h, sin(a0) * radius)
+		var v1: Vector3 = Vector3(cos(a1) * radius, -half_h, sin(a1) * radius)
+		st.set_normal(Vector3.DOWN)
+		st.set_color(base_color)
+		st.add_vertex(base_center)
+		st.set_color(base_color)
+		st.add_vertex(v1)
+		st.set_color(base_color)
+		st.add_vertex(v0)
+
+	st.index()
+	st.generate_normals()
+	if material != null:
+		st.set_material(material)
+	return st.commit()

@@ -152,7 +152,7 @@ func _populate_slice(
 		var wz: float = base_z + pt.y
 		var wy: float = _biome_model.get_height_at(wx, wz)
 		var sc: float = rng.randf_range(0.85, 1.3)
-		var basis := Basis.from_euler(Vector3(0.0, rng.randf_range(0.0, TAU), 0.0)).scaled(Vector3.ONE * sc)
+		var basis := Basis.from_euler(Vector3(0.0, rng.randf_range(0.0, 2.0 * PI), 0.0)).scaled(Vector3.ONE * sc)
 		mm.set_instance_transform(i, Transform3D(basis, Vector3(wx, wy, wz)))
 
 	var mmi := MultiMeshInstance3D.new()

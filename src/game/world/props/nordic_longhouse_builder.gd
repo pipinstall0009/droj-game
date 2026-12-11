@@ -71,7 +71,7 @@ static func build_longhouse_mesh(house_seed: int = 0) -> ArrayMesh:
 	parts.append({"mesh": roof, "transform": Transform3D(Basis.IDENTITY, Vector3(0.0, 2.95, 0.0)), "color": Color.WHITE})
 
 	# 5. Резные драконьи навершия на переднем и заднем фронтонах
-	var gable_finial: ArrayMesh = ParametricMeshBuilder.build_arched_rib(1.45, 0.95, 0.09, 10, timber_dark, bronze_trim)
+	var gable_finial: ArrayMesh = ParametricMeshBuilder.build_arched_rib(1.45, 0.95, 0.09, timber_dark, bronze_trim)
 	parts.append({"mesh": gable_finial, "transform": Transform3D(Basis.from_euler(Vector3(0.0, PI * 0.5, 0.0)), Vector3(0.0, 4.85, 4.75)), "color": Color.WHITE})
 	parts.append({"mesh": gable_finial, "transform": Transform3D(Basis.from_euler(Vector3(0.0, -PI * 0.5, 0.0)), Vector3(0.0, 4.85, -4.75)), "color": Color.WHITE})
 
@@ -81,7 +81,7 @@ static func build_longhouse_mesh(house_seed: int = 0) -> ArrayMesh:
 	parts.append({"mesh": chimney, "transform": Transform3D(Basis.IDENTITY, Vector3(1.15, 4.65, chimney_offset_z)), "color": Color.WHITE})
 
 	# 7. Входной портик с арочными стропилами
-	var porch_arch: ArrayMesh = ParametricMeshBuilder.build_arched_rib(2.2, 2.5, 0.14, 12, timber_dark, timber_mid)
+	var porch_arch: ArrayMesh = ParametricMeshBuilder.build_arched_rib(2.2, 2.5, 0.14, timber_dark, timber_mid)
 	parts.append({"mesh": porch_arch, "transform": Transform3D(Basis.IDENTITY, Vector3(0.0, 0.65, 4.45)), "color": Color.WHITE})
 
 	# 8. Светящиеся витражные окна с фасками по бокам и у входа
@@ -166,7 +166,7 @@ static func _build_sloped_prism(
 	top_col: Color
 ) -> ArrayMesh:
 	var st := SurfaceTool.new()
-	st.begin(Mesh.PrimitiveType.Triangles)
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 
 	var hw0: float = w0 * 0.5
 	var hd0: float = d0 * 0.5
@@ -207,7 +207,7 @@ static func _build_pitched_roof(
 	ridge_col: Color
 ) -> ArrayMesh:
 	var st := SurfaceTool.new()
-	st.begin(Mesh.PrimitiveType.Triangles)
+	st.begin(Mesh.PrimitiveType.TRIANGLES)
 
 	var hw: float = width * 0.5
 	var hl: float = length * 0.5
@@ -243,7 +243,7 @@ static func _build_pitched_roof(
 
 static func _build_beveled_window(w: float, h: float, depth: float, warm_col: Color, core_col: Color) -> ArrayMesh:
 	var st := SurfaceTool.new()
-	st.begin(Mesh.PrimitiveType.Triangles)
+	st.begin(Mesh.PrimitiveType.TRIANGLES)
 
 	var hw: float = w * 0.5
 	var hh: float = h * 0.5
