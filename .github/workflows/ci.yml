@@ -2,9 +2,9 @@ name: Droj Synergy CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, master]
   pull_request:
-    branches: [main]
+    branches: [main, master]
 
 jobs:
   native-cpp20-and-dotnet:
@@ -22,8 +22,8 @@ jobs:
           /tmp/droj_core_tests
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: "8.0.x"
-      - name: Build C# .NET 8 Domain & Addon Assembly
+          dotnet-version: "10.0.x"
+      - name: Build C# .NET 10 Domain & Addon Assembly
         run: dotnet build Droj.csproj --configuration Release
 
   godot-lint-and-gdunit4:
@@ -42,9 +42,17 @@ jobs:
         with:
           version: "4.7.0"
           use-dotnet: true
+      - name: Install GdUnit4
+        run: |
+          git clone --depth 1 --branch v6.2.3 https://github.com/godot-gdunit-labs/gdUnit4.git /tmp/gdunit4
+          mkdir -p addons
+          cp -r /tmp/gdunit4/addons/gdUnit4 addons/gdUnit4
       - run: godot --headless --import .
       - run: godot --headless -s tools/audit_resources.gd
-      - run: godot --headless -s addons/gdUnit4/runtest.gd -a tests/unit -a tests/integration -a tests/smoke -c --report-directory reports
+      - run: |
+          godot --headless -s res://addons/gdUnit4/bin/GdUnitCmdTool.gd \
+            -a tests/unit -a tests/integration -a tests/smoke \
+            -c --report-directory reports
       - if: always()
         uses: actions/upload-artifact@v4
         with:

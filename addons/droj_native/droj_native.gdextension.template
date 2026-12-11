@@ -1,26 +1,33 @@
-; Шаблон GDExtension для нативного C++ модуля (собирается отдельно через CMake/SCons из native_cpp/).
-; Файл лежит с расширением .template, потому что Godot сканирует все *.gdextension в res://
-; и падает при загрузке записи без "configuration/entry_symbol" и без собранных библиотек.
+; Шаблон GDExtension для нативного C++ модуля (собирается отдельно из native_cpp/).
+;
+; ВАЖНО: файл намеренно лежит с расширением .template.
+; Godot сканирует все *.gdextension в res:// и, если библиотека не собрана,
+; падает с access violation (0xC0000005) при открытии проекта в редакторе
+; (проверено на Godot 4.7.2: ERR_FILE_NOT_FOUND -> "Error loading extension" -> crash).
+; В режиме запуска игры ошибка не фатальна, но редактор открыть нельзя.
 ;
 ; Как включить:
-;   1. Собрать библиотеку: cmake -S native_cpp -B native_cpp/build -DDROJ_BUILD_GDEXTENSION=ON
-;   2. Скопировать артефакты в addons/droj_native/bin/
-;   3. Переименовать этот файл в droj_native.gdextension
+;   1. Собрать библиотеку из native_cpp/:
+;        scons platform=windows target=template_debug   (или template_release)
+;      либо CMake с -DDROJ_BUILD_GDEXTENSION=ON и godot-cpp рядом.
+;   2. Убедиться, что артефакт лежит в addons/droj_native/bin/ (см. SConstruct).
+;   3. Переименовать этот файл в droj_native.gdextension.
 ;
-; Без собранной библиотеки проект работает: src/services/native_cpp_bridge.gd и
-; src_cs/Framework/NativeCppInterop.cs проверяют ClassDB.class_exists("DrojNative*")
-; и используют GDScript/C#-реализации.
+; Без собранной библиотеки проект полностью работоспособен:
+; src/services/native_cpp_bridge.gd и src_cs/Framework/NativeCppInterop.cs
+; проверяют ClassDB.class_exists("DrojNative*") и откатываются на GDScript/C#.
 
 [configuration]
 
 entry_symbol = "droj_native_library_init"
 compatibility_minimum = 4.3
+reloadable = true
 
 [libraries]
 
-windows.release.x86_64 = "res://addons/droj_native/bin/libdroj_native.windows.release.x86_64.dll"
-windows.debug.x86_64 = "res://addons/droj_native/bin/libdroj_native.windows.debug.x86_64.dll"
-linux.release.x86_64 = "res://addons/droj_native/bin/libdroj_native.linux.release.x86_64.so"
-linux.debug.x86_64 = "res://addons/droj_native/bin/libdroj_native.linux.debug.x86_64.so"
-macos.release.universal = "res://addons/droj_native/bin/libdroj_native.macos.universal.dylib"
-macos.debug.universal = "res://addons/droj_native/bin/libdroj_native.macos.universal.dylib"
+windows.debug.x86_64 = "res://addons/droj_native/bin/libdroj_native.windows.template_debug.x86_64.dll"
+windows.release.x86_64 = "res://addons/droj_native/bin/libdroj_native.windows.template_release.x86_64.dll"
+linux.debug.x86_64 = "res://addons/droj_native/bin/libdroj_native.linux.template_debug.x86_64.so"
+linux.release.x86_64 = "res://addons/droj_native/bin/libdroj_native.linux.template_release.x86_64.so"
+macos.debug = "res://addons/droj_native/bin/libdroj_native.macos.template_debug.framework"
+macos.release = "res://addons/droj_native/bin/libdroj_native.macos.template_release.framework"
